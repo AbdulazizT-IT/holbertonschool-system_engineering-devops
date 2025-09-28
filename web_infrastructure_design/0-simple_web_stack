@@ -1,0 +1,40 @@
+Simple Web Infrastructure: www.foobar.com
+🌐 Overview
+This is a basic one-server web infrastructure that powers a website accessible via www.foobar.com. It uses a simple LAMP-like stack with Nginx, an application server, and MySQL — all running on a single server.
+🧱 Infrastructure Components
+1. Domain Name
+Domain: foobar.com
+A DNS A record is created for www.foobar.com, pointing to the public IP address: 8.8.8.8.
+2. Server
+A single server with IP 8.8.8.8
+It includes:
+Nginx (Web Server)
+Application Server (e.g., PHP, Python, Node.js)
+Application Files (your backend/frontend code)
+MySQL (Database)
+⚙️ How it works
+A user types www.foobar.com in their browser.
+DNS resolves www.foobar.com to 8.8.8.8.
+The browser sends an HTTPS request to 8.8.8.8 on port 443.
+The firewall allows the request and passes it to Nginx.
+Nginx handles static files or forwards dynamic requests to the application server.
+The application server runs the code and, if needed, queries the MySQL database.
+The response (HTML/JSON/etc.) is returned through Nginx back to the user’s browser.
+📚 Roles of Each Component
+Component	Role
+Server	Hosts all parts of the web application
+Domain Name	Human-readable name mapped to server IP
+DNS Record	The www is an A record pointing to IP 8.8.8.8
+Web Server	(Nginx) Handles HTTP/HTTPS requests and serves static/dynamic content
+App Server	Runs application logic, processes user requests
+Database	Stores and retrieves data (e.g., users, posts, etc.)
+Communication	Uses TCP/IP protocol over port 443 (HTTPS)
+⚠️ Infrastructure Limitations
+1. SPOF (Single Point of Failure)
+If the only server goes down, the whole website becomes unavailable.
+2. Downtime During Maintenance
+Any update, code deployment, or server reboot causes temporary downtime.
+3. No Scalability
+The infrastructure can’t handle high traffic. There’s no load balancing or redundancy.
+📝 Summary
+This architecture is simple and cost-effective for small projects or learning environments. However, it lacks scalability and reliability features needed for production-grade applications.
