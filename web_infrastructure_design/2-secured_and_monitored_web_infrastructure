@@ -1,0 +1,47 @@
+Secured and Monitored Web Infrastructure: www.foobar.com
+This infrastructure improves on the previous distributed setup by adding security and monitoring features. It is designed to serve encrypted traffic over HTTPS and collect metrics for performance and health monitoring.
+🧱 Infrastructure Components
+1. Three Firewalls
+Each server is protected by its own firewall.
+Firewalls control and restrict incoming/outgoing traffic to prevent unauthorized access and attacks.
+They filter based on IP addresses, ports, and protocols.
+2. SSL Certificate
+Used to enable HTTPS on the domain www.foobar.com.
+Encrypts traffic between users and the servers, preventing data interception and man-in-the-middle attacks.
+3. Monitoring Clients (3)
+Installed on each server.
+Collect system metrics, logs, and application performance data.
+Send data to a centralized monitoring service like Sumo Logic, Prometheus, or Datadog for real-time analysis and alerting.
+🔐 Why Add These Components?
+Component	Reason
+Firewalls	Protect servers from unauthorized access and attacks
+SSL Certificate	Encrypts traffic for data privacy and security
+Monitoring Clients	Provide insights on system health, performance, and security
+🔄 How Monitoring Works
+Monitoring clients collect metrics such as CPU usage, memory, disk I/O, network traffic, and application logs.
+They send this data regularly to a central monitoring platform.
+Alerts can be configured to notify administrators of issues (e.g., high CPU usage, downtime).
+📈 Monitoring Web Server QPS (Queries Per Second)
+Configure the monitoring tool to collect Nginx access logs or use Nginx’s built-in status module.
+Parse logs or query status endpoints to count the number of requests per second.
+Visualize QPS trends to identify traffic spikes or bottlenecks.
+⚠️ Issues and Considerations
+1. Terminating SSL at the Load Balancer
+Terminating SSL at the load balancer means decrypting traffic there and sending it unencrypted to backend servers.
+This can expose sensitive data within the internal network.
+Ideally, end-to-end encryption should be used (SSL between client and load balancer and between load balancer and backend servers).
+2. Single MySQL Server Accepting Writes
+Only one MySQL server handles write operations (Primary).
+If it fails, no writes can be processed, causing downtime and data inconsistency.
+Solution: Implement automatic failover or clustering.
+3. Servers with All Components
+Each server contains web server, app server, and database.
+This violates separation of concerns and complicates scaling and maintenance.
+Better to separate database servers from web/application servers.
+🧠 Example Flow
+User visits www.foobar.com.
+DNS resolves to the load balancer IP.
+Load balancer (with SSL cert) terminates HTTPS.
+Requests are distributed to backend servers protected by firewalls.
+Backend servers process requests and communicate securely.
+Monitoring clients send metrics to the central monitoring platform.
