@@ -1,0 +1,72 @@
+Distributed Web Infrastructure: www.foobar.com
+This architecture describes a distributed and more scalable web infrastructure for hosting the website www.foobar.com. It uses three servers: a load balancer and two backend servers, each running a complete web application stack.
+🧱 Infrastructure Components
+✅ 1. Load Balancer (HAProxy)
+Accepts all incoming HTTP/HTTPS traffic.
+Distributes requests to two backend servers.
+Configured to use Round Robin algorithm.
+Improves availability and performance.
+✅ 2. Two Backend Servers (App Servers)
+Each server contains:
+Nginx (Web Server): Handles incoming web requests.
+Application Server: Runs the website's backend logic (e.g., PHP, Node.js, Python).
+Application Files: The website codebase deployed identically on both servers.
+MySQL Database:
+One server has the Primary (Master) database.
+The second server has the Replica (Slave) database.
+🔁 Load Balancing Algorithm
+Algorithm Used: Round Robin
+How It Works: The load balancer distributes requests one-by-one to each server in sequence.
+Example: Request 1 → Server A, Request 2 → Server B, Request 3 → Server A, and so on.
+🔄 Active-Active vs Active-Passive
+This setup uses an Active-Active configuration:
+Both servers are actively handling requests at the same time.
+Load is balanced between them.
+Difference:
+Active-Active: All servers handle traffic concurrently.
+Active-Passive: Only one server handles traffic. Others are on standby, used only if the active server fails.
+🗄️ Database Replication: Primary-Replica (Master-Slave)
+One server’s MySQL acts as Primary (Master), where writes and updates happen.
+The other server runs a Replica (Slave), which syncs data from the master using replication.
+The application:
+Sends read and write queries to the Primary.
+Optionally, offloads read-only queries to the Replica to improve performance.
+📚 Role of Each Component
+Component	Role
+HAProxy	Load balancer that distributes requests between servers
+Nginx	Web server handling static/dynamic HTTP(S) traffic
+App Server	Processes backend logic
+App Files	Your codebase deployed on both servers
+MySQL (Primary)	Accepts writes and syncs with replica
+MySQL (Replica)	Read-only backup that replicates the Primary
+⚠️ Issues with This Infrastructure
+🔸 Single Points of Failure (SPOF)
+If the load balancer fails, the entire system is down.
+If the primary database fails and there's no automatic failover, the app can't write data.
+🔸 Security Issues
+No firewalls to block unauthorized access.
+No HTTPS, so data is transferred in plain text (vulnerable to sniffing and MITM attacks).
+🔸 No Monitoring
+There’s no monitoring system (e.g., Prometheus, Nagios) to detect server health, downtime, or usage metrics.
+🧠 Example Flow
+A user types www.foobar.com in the browser.
+DNS resolves the domain to the IP of the HAProxy load balancer.
+The load balancer receives the request and forwards it to one of the two backend servers using Round Robin.
+Nginx on the backend server handles the request.
+If needed, the application accesses the Primary MySQL database.
+The response is sent back through the load balancer to the user.
+📌 Summary
+This infrastructure is more robust and scalable than a single-server setup. It provides:
+Better performance through load balancing.
+Basic redundancy via a replicated database.
+Easier scaling by adding more backend servers.
+However, it still has weaknesses:
+No HTTPS (security issue)
+No monitoring (operational risk)
+Load balancer and database primary remain SPOF unless further improvements are added.
+✅ Next Improvements (Optional):
+Add HTTPS via SSL/TLS.
+Add a firewall to secure traffic.
+Add health monitoring and alerting.
+Use multiple load balancers in Active-Passive mode for high availability.
+Add automatic database failover.
